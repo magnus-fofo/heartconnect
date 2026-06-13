@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .login-page {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-top: 50px;
+        }
+        .logo {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        .title {
+            font-size: 28px;
+            color: #ec4899;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 2px solid #fbcfe8;
+            border-radius: 8px;
+            font-family: Arial;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn:active {
+            opacity: 0.8;
+        }
+        .back-link {
+            color: #ec4899;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .card-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #ddd;
+        }
+        .card-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .card-info {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .card-bio {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .tag {
+            background: #fecdd3;
+            color: #be185d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-like {
+            background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+            color: white;
+        }
+        .btn-skip {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-message {
+            background: #fecdd3;
+            color: #be185d;
+        }
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            color: #ec4899;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            min-width: 60px;
+        }
+        .nav-discover {
+            background: #fbcfe8;
+            color: #ec4899;
+        }
+        .nav-messages {
+            background: #fecdd3;
+            color: #ef4444;
+        }
+        .nav-profile {
+            background: #e9d5ff;
+            color: #a855f7;
+        }
+        .nav-logout {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .profile-item {
+            margin-bottom: 15px;
+        }
+        .profile-label {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+        .profile-value {
+            font-size: 16px;
+            color: #333;
+        }
+        .conversation-item {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        .conversation-item:hover {
+            background: #f9f5ff;
+        }
+        .conversation-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .chat-view {
+            display: none;
+        }
+        .chat-view.active {
+            display: block;
+        }
+        .chat-header {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            padding: 10px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+            font-size: 14px;
+        }
+        .message.sent {
+            background: #ec4899;
+            color: white;
+            align-self: flex-end;
+        }
+        .message.received {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+        }
+        .chat-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-bottom: 0;
+        }
+        .chat-input button {
+            padding: 10px 20px;
+            background: #ec4899;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .no-data {
+            text-align: center;
+            color: #999;
+            padding: 30px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE LOGIN -->
+        <div id="loginPage" class="page active">
+            <div class="login-page">
+                <div class="logo">💕</div>
+                <h1 class="title">HeartConnect</h1>
+                <button class="btn btn-primary" onclick="showRegister()">Inscription</button>
+                <p style="margin-top: 20px; color: #999; font-size: 14px;">Cliquez pour créer votre profil</p>
+            </div>
+        </div>
+
+        <!-- PAGE REGISTER -->
+        <div id="registerPage" class="page">
+            <div class="login-page">
+                <span class="back-link" onclick="showLogin()">← Retour</span>
+                <h2 style="color: #333; margin-bottom: 20px;">Créer mon profil</h2>
+                
+                <input type="text" id="registerName" placeholder="Votre prénom" required>
+                <input type="number" id="registerAge" placeholder="Âge" min="18" required>
+                <input type="text" id="registerCity" placeholder="Ville" required>
+                <textarea id="registerBio" O
+
