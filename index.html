@@ -14,7 +14,7 @@
             font-family: Arial, sans-serif;
             background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
             min-height: 100vh;
-            padding: 15px;
+            padding: 20px;
         }
         .container {
             max-width: 500px;
@@ -26,13 +26,12 @@
         .page.active {
             display: block;
         }
-        .login-page {
+        .card {
             background: white;
             padding: 30px;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
             text-align: center;
-            margin-top: 50px;
         }
         .logo {
             font-size: 50px;
@@ -43,20 +42,6 @@
             color: #ec4899;
             margin-bottom: 30px;
             font-weight: bold;
-        }
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
-            border: 2px solid #fbcfe8;
-            border-radius: 8px;
-            font-family: Arial;
-            font-size: 14px;
-        }
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: #ec4899;
-            box-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
         }
         .btn {
             width: 100%;
@@ -72,88 +57,23 @@
             background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
             color: white;
         }
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #333;
+        .btn-primary:hover {
+            opacity: 0.9;
         }
-        .btn:active {
-            opacity: 0.8;
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #fbcfe8;
+            border-radius: 8px;
+            font-family: Arial;
         }
         .back-link {
             color: #ec4899;
             cursor: pointer;
             text-decoration: underline;
             margin-bottom: 20px;
-            display: inline-block;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        .card-image {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            background: #ddd;
-        }
-        .card-name {
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        .card-info {
-            color: #666;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-        .card-bio {
-            color: #666;
-            margin-bottom: 10px;
-            line-height: 1.4;
-        }
-        .interests {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-        .tag {
-            background: #fecdd3;
-            color: #be185d;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-        .card-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .action-btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .btn-like {
-            background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
-            color: white;
-        }
-        .btn-skip {
-            background: #f0f0f0;
-            color: #333;
-        }
-        .btn-message {
-            background: #fecdd3;
-            color: #be185d;
+            display: block;
         }
         .header {
             background: white;
@@ -204,120 +124,208 @@
         .section.active {
             display: block;
         }
-        .profile-item {
-            margin-bottom: 15px;
-        }
-        .profile-label {
-            font-weight: bold;
-            color: #666;
-            margin-bottom: 5px;
-            font-size: 12px;
-        }
-        .profile-value {
-            font-size: 16px;
-            color: #333;
-        }
-        .conversation-item {
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
-            cursor: pointer;
-        }
-        .conversation-item:hover {
-            background: #f9f5ff;
-        }
-        .conversation-name {
-            font-weight: bold;
-            color: #333;
-        }
-        .chat-view {
-            display: none;
-        }
-        .chat-view.active {
-            display: block;
-        }
-        .chat-header {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-        .chat-messages {
+        .card-image {
+            width: 100%;
             height: 300px;
-            overflow-y: auto;
-            margin-bottom: 15px;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .message {
-            padding: 10px 12px;
+            object-fit: cover;
             border-radius: 10px;
-            max-width: 80%;
-            word-wrap: break-word;
-            font-size: 14px;
+            margin-bottom: 15px;
         }
-        .message.sent {
-            background: #ec4899;
-            color: white;
-            align-self: flex-end;
+        .card-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
         }
-        .message.received {
-            background: #f0f0f0;
-            color: #333;
-            align-self: flex-start;
+        .card-bio {
+            color: #666;
+            margin-bottom: 10px;
         }
-        .chat-input {
+        .card-actions {
             display: flex;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 15px;
         }
-        .chat-input input {
+        .action-btn {
             flex: 1;
             padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            margin-bottom: 0;
-        }
-        .chat-input button {
-            padding: 10px 20px;
-            background: #ec4899;
-            color: white;
             border: none;
-            border-radius: 20px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
         }
-        .no-data {
-            text-align: center;
-            color: #999;
-            padding: 30px 20px;
+        .btn-like {
+            background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+            color: white;
+        }
+        .btn-skip {
+            background: #f0f0f0;
+            color: #333;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- PAGE LOGIN -->
+        <!-- LOGIN PAGE -->
         <div id="loginPage" class="page active">
-            <div class="login-page">
+            <div class="card">
                 <div class="logo">💕</div>
                 <h1 class="title">HeartConnect</h1>
-                <button class="btn btn-primary" onclick="showRegister()">Inscription</button>
-                <p style="margin-top: 20px; color: #999; font-size: 14px;">Cliquez pour créer votre profil</p>
+                <button class="btn btn-primary" onclick="goToRegister()">Inscription</button>
+                <p style="margin-top: 20px; color: #999;">Cliquez pour créer votre profil</p>
             </div>
         </div>
 
-        <!-- PAGE REGISTER -->
+        <!-- REGISTER PAGE -->
         <div id="registerPage" class="page">
-            <div class="login-page">
-                <span class="back-link" onclick="showLogin()">← Retour</span>
+            <div class="card">
+                <a class="back-link" onclick="goToLogin()">← Retour</a>
                 <h2 style="color: #333; margin-bottom: 20px;">Créer mon profil</h2>
                 
-                <input type="text" id="registerName" placeholder="Votre prénom" required>
-                <input type="number" id="registerAge" placeholder="Âge" min="18" required>
-                <input type="text" id="registerCity" placeholder="Ville" required>
-                <textarea id="registerBio" O
+                <input type="text" id="name" placeholder="Votre prénom" required>
+                <input type="number" id="age" placeholder="Âge" min="18" required>
+                <input type="text" id="city" placeholder="Ville" required>
+                <textarea id="bio" placeholder="Biographie" rows="3"></textarea>
+                <select id="gender">
+                    <option value="female">Femme</option>
+                    <option value="male">Homme</option>
+                </select>
+                <input type="text" id="interests" placeholder="Intérêts (ex: Voyage, Musique)">
+                
+                <button class="btn btn-primary" onclick="createProfile()">Créer le profil</button>
+            </div>
+        </div>
 
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboardPage" class="page">
+            <div class="header">
+                <h1>💕 HeartConnect</h1>
+                <div class="nav-buttons">
+                    <button class="nav-btn nav-discover" onclick="showSection('discover')">Découvrir</button>
+                    <button class="nav-btn nav-messages" onclick="showSection('messages')">Messages</button>
+                    <button class="nav-btn nav-profile" onclick="showSection('profile')">Profil</button>
+                    <button class="nav-btn nav-logout" onclick="logout()">Quitter</button>
+                </div>
+            </div>
+
+            <!-- DISCOVER SECTION -->
+            <div id="discover" class="section active">
+                <div id="profilesContainer"></div>
+            </div>
+
+            <!-- MESSAGES SECTION -->
+            <div id="messages" class="section">
+                <p style="text-align: center; color: #999;">Messages non disponibles en démo</p>
+            </div>
+
+            <!-- PROFILE SECTION -->
+            <div id="profile" class="section">
+                <div class="card">
+                    <h2 style="color: #333; margin-bottom: 20px;">Mon Profil</h2>
+                    <p id="profileInfo" style="text-align: left; color: #666;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let users = [
+            { id: 1, name: 'Sophie', age: 28, city: 'Paris', bio: 'Amoureuse de voyages', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop', interests: ['Voyages', 'Cuisine', 'Cinéma'] },
+            { id: 2, name: 'Marie', age: 26, city: 'Lyon', bio: 'Passionnée de yoga', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop', interests: ['Yoga', 'Nature'] },
+            { id: 3, name: 'Emma', age: 25, city: 'Marseille', bio: 'Amoureuse du sport', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=500&fit=crop', interests: ['Sport', 'Musique'] },
+            { id: 4, name: 'Claire', age: 29, city: 'Toulouse', bio: 'Artiste créative', photo: 'https://images.unsplash.com/photo-1507880661828-52cef88a22a0?w=400&h=500&fit=crop', interests: ['Art', 'Musique'] },
+            { id: 5, name: 'Léa', age: 27, city: 'Bordeaux', bio: 'Amoureuse de nature', photo: 'https://images.unsplash.com/photo-1516880711640-ef7db81be3e1?w=400&h=500&fit=crop', interests: ['Nature', 'Voyage'] }
+        ];
+
+        function goToLogin() {
+            showPage('loginPage');
+        }
+
+        function goToRegister() {
+            showPage('registerPage');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if (sectionId === 'discover') displayProfiles();
+            if (sectionId === 'profile') displayProfile();
+        }
+
+        function createProfile() {
+            const name = document.getElementById('name').value.trim();
+            const age = parseInt(document.getElementById('age').value);
+            const city = document.getElementById('city').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+            const interests = document.getElementById('interests').value.split(',').map(i => i.trim());
+
+            if (!name || !age || !city) {
+                alert('Remplissez les champs obligatoires!');
+                return;
+            }
+
+            currentUser = {
+                id: Date.now(),
+                name,
+                age,
+                city,
+                bio: bio || 'Pas de bio',
+                interests: interests.filter(i => i)
+            };
+
+            showPage('dashboardPage');
+            displayProfiles();
+        }
+
+        function displayProfiles() {
+            const container = document.getElementById('profilesContainer');
+            container.innerHTML = '';
+
+            users.filter(u => u.id !== currentUser?.id).forEach(user => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${user.photo}" alt="${user.name}" class="card-image" onerror="this.src='https://via.placeholder.com/400x500'">
+                    <div class="card-name">${user.name}, ${user.age}</div>
+                    <div class="card-bio">📍 ${user.city}</div>
+                    <div class="card-bio">${user.bio}</div>
+                    <div style="margin: 10px 0; color: #666;">
+                        ${user.interests.map(i => `<span style="background: #fecdd3; padding: 5px 10px; border-radius: 15px; margin-right: 5px; font-size: 12px;">${i}</span>`).join('')}
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-btn btn-skip" onclick="this.parentElement.parentElement.remove()">✕ Passer</button>
+                        <button class="action-btn btn-like" onclick="alert('❤️ Vous avez aimé ${user.name}!'); this.parentElement.parentElement.remove();">❤️ Liker</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function displayProfile() {
+            if (!currentUser) return;
+            const info = document.getElementById('profileInfo');
+            info.innerHTML = `
+                <strong>Prénom:</strong> ${currentUser.name}<br>
+                <strong>Âge:</strong> ${currentUser.age}<br>
+                <strong>Ville:</strong> ${currentUser.city}<br>
+                <strong>Bio:</strong> ${currentUser.bio}<br>
+                <strong>Intérêts:</strong> ${currentUser.interests.join(', ')}
+            `;
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('city').value = '';
+            document.getElementById('bio').value = '';
+            goToLogin();
+        }
+    </script>
+</body>
+</html>
